@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c33">
+<meta name="description" content="Red Arrow AI Business Assistant - intelligent business productivity tools.">
+<title>Red Arrow AI | Business Assistant</title>
+
+<style>
+:root {
+  --navy:#101c33;
+  --navy2:#172c49;
+  --blue:#2878f0;
+  --light:#eaf3ff;
+  --text:#192941;
+  --muted:#75849a;
+  --bg:#f5f8fc;
+  --border:#e5ebf3;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.hidden{display:none!important}
+.container{width:min(1150px,92%);margin:auto}
+.btn{border:0;padding:12px 19px;border-radius:9px;font-weight:bold;font-size:13px}
+.primary{background:var(--blue);color:white}
+.secondary{background:#edf4ff;color:var(--blue)}
+.outline{background:transparent;color:white;border:1px solid #ffffff55}
+.btn:hover{filter:brightness(.94)}
+header{height:75px;background:var(--navy);color:white;display:flex;align-items:center}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1px}
+.logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,#73c4ff,#2878f0);display:grid;place-items:center;font-size:22px}
+.logo small{display:block;font-size:9px;color:#a8bfdc;letter-spacing:2px;margin-top:4px}
+.navlinks{display:flex;gap:28px;font-size:13px;color:#d0dbea}
+.navright{display:flex;gap:9px;align-items:center}
+.lang{background:transparent;color:white;border:1px solid #ffffff44;padding:9px 12px;border-radius:8px}
+.hero{background:radial-gradient(circle at 85% 15%,#315b8d,transparent 35%),linear-gradient(120deg,#101c33,#1a3557);color:white;padding:90px 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.tag{display:inline-block;background:#ffffff12;border:1px solid #ffffff25;color:#a9d5ff;border-radius:30px;padding:9px 14px;font-size:11px;letter-spacing:1px}
+h1{font-size:56px;line-height:1.1;letter-spacing:-2px;margin:22px 0}
+.gradient{background:linear-gradient(90deg,#82c8ff,#d2edff);background-clip:text;color:transparent}
+.hero p{color:#c5d3e5;line-height:1.8;font-size:16px;max-width:540px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hero-note{font-size:11px;color:#9cb3d0;margin-top:17px}
+.preview{background:white;color:var(--text);padding:24px;border-radius:20px;box-shadow:0 25px 70px #0005;transform:rotate(1deg)}
+.preview-top{display:flex;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:17px}
+.status{background:#e6f8ef;color:#12865d;padding:7px 10px;border-radius:20px;font-size:10px}
+.preview h3{font-size:21px}
+.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview-item{border:1px solid var(--border);padding:15px;border-radius:12px}
+.preview-item b{font-size:12px}
+.preview-item small{display:block;color:var(--muted);margin-top:6px;font-size:10px}
+.preview-icon{font-size:20px;color:var(--blue);margin-bottom:8px}
+.preview-bottom{background:var(--bg);padding:14px;border-radius:10px;margin-top:15px;font-size:11px;line-height:1.7}
+section{padding:80px 0}
+.soft{background:var(--bg)}
+.section-title{text-align:center;max-width:680px;margin:0 auto 42px}
+.kicker{color:var(--blue);font-size:11px;font-weight:bold;letter-spacing:2px}
+h2{font-size:37px;letter-spacing:-1px;color:var(--navy);margin:13px 0}
+.section-title p{color:var(--muted);font-size:14px;line-height:1.8}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature{border:1px solid var(--border);padding:24px;border-radius:15px;background:white;transition:.2s}
+.feature:hover{transform:translateY(-4px);box-shadow:0 15px 35px #172c4912}
+.feature-icon{width:43px;height:43px;background:var(--light);color:var(--blue);display:grid;place-items:center;border-radius:12px;font-size:21px;margin-bottom:16px}
+.feature h3{font-size:16px}
+.feature p{font-size:12px;line-height:1.8;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;text-align:center}
+.step-number{width:45px;height:45px;background:var(--navy);color:white;border-radius:50%;display:grid;place-items:center;margin:auto;font-weight:bold}
+.step p{color:var(--muted);font-size:12px;line-height:1.7}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price-card{border:1px solid var(--border);border-radius:17px;padding:25px;background:white;position:relative}
+.price-card.popular{border:2px solid var(--blue);box-shadow:0 15px 40px #2878f01b}
+.popular-tag{position:absolute;right:15px;top:15px;background:var(--light);color:var(--blue);padding:7px;border-radius:20px;font-size:9px;font-weight:bold}
+.price{font-size:35px;font-weight:900;margin:17px 0}
+.price span{font-size:12px;color:var(--muted);font-weight:normal}
+.price-card p{color:var(--muted);font-size:12px}
+.price-card ul{padding:0;list-style:none;line-height:2.7;font-size:12px;color:#53647a}
+.price-card li:before{content:"✓";color:#15966b;font-weight:bold;margin-right:10px}
+.price-card button{width:100%}
+.cta{background:linear-gradient(120deg,#14243d,#24578d);padding:45px;border-radius:20px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cta h2{color:white}
+footer{background:#0d1729;color:#a9b8cc;padding:35px 0;font-size:11px}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* AUTH */
+.auth-screen{min-height:100vh;background:linear-gradient(130deg,#101c33,#24578d);display:grid;place-items:center;padding:20px}
+.auth-card{background:white;width:min(430px,100%);padding:32px;border-radius:18px}
+.auth-card h2{font-size:26px}
+.field{width:100%;padding:13px;border:1px solid var(--border);border-radius:9px;margin:7px 0 13px;outline:none}
+.field:focus{border-color:var(--blue)}
+label{font-size:12px;font-weight:bold}
+.auth-card button.primary{width:100%;margin-top:10px}
+.auth-switch{text-align:center;font-size:12px;color:var(--muted);margin-top:20px}
+.auth-switch button{border:0;background:none;color:var(--blue);font-weight:bold}
+
+/* DASHBOARD */
+.dashboard{min-height:100vh;background:var(--bg);display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:var(--navy);color:white;padding:22px 15px;display:flex;flex-direction:column}
+.sidebar .logo{padding:0 8px 25px;border-bottom:1px solid #ffffff20}
+.side-title{font-size:9px;letter-spacing:2px;color:#8199b8;margin:25px 10px 10px}
+.side-link{display:block;width:100%;padding:12px;border:0;background:transparent;color:#c4d2e4;text-align:left;border-radius:8px;font-size:12px;margin:3px 0}
+.side-link:hover,.side-link.active{background:#ffffff16;color:white}
+.side-bottom{margin-top:auto}
+.main{min-width:0}
+.topbar{height:70px;background:white;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:0 28px}
+.topbar span{font-size:12px;font-weight:bold}
+.avatar{background:var(--light);color:var(--blue);padding:11px;border-radius:50%}
+.content{padding:28px;max-width:1250px;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:15px}
+.welcome h1{font-size:27px;color:var(--navy);margin:0;letter-spacing:-.5px}
+.welcome p{font-size:12px;color:var(--muted)}
+.demo{background:#fff4dc;color:#93610a;padding:9px 12px;border-radius:8px;font-size:10px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px}
+.stat,.panel{background:white;border:1px solid var(--border);padding:18px;border-radius:13px}
+.stat small{color:var(--muted);font-size:10px}
+.stat strong{display:block;font-size:24px;margin-top:8px;color:var(--navy)}
+.dash-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}
+.panel h3{font-size:14px;margin:0 0 17px}
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tool-card{background:white;border:1px solid var(--border);border-radius:11px;padding:14px;text-align:left}
+.tool-card:hover{border-color:var(--blue);background:#f8fbff}
+.tool-card .feature-icon{margin-bottom:10px;width:35px;height:35px}
+.tool-card b{font-size:11px;display:block}
+.tool-card small{font-size:10px;color:var(--muted)}
+.notice{background:#fff6e8;color:#805d1a;border:1px solid #f1dfb9;border-radius:9px;padding:12px;font-size:11px;line-height:1.7;margin-bottom:16px}
+.activity{padding:12px 0;border-bottom:1px solid var(--border);font-size:11px}
+.activity small{display:block;color:var(--muted);margin-top:5px}
+.workspace{max-width:850px}
+.workspace .panel{padding:22px}
+.workspace textarea{min-height:120px;resize:vertical}
+.output{white-space:pre-wrap;background:#f6f9fd;border:1px dashed #b8cce6;padding:16px;border-radius:10px;min-height:100px;font-size:12px;line-height:1.7;margin-top:15px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:white;padding:14px 18px;border-radius:9px;font-size:12px;display:none;z-index:99}
+.mobile-menu{display:none}
+
+[dir="rtl"]{text-align:right}
+[dir="rtl"] .side-link{text-align:right}
+@media(max-width:850px){
+.hero-grid{grid-template-columns:1fr}
+.features{grid-template-columns:repeat(2,1fr)}
+.navlinks{display:none}
+.dash-grid{grid-template-columns:1fr}
+.dashboard{grid-template-columns:1fr}
+.sidebar{display:none}
+.mobile-menu{display:inline-block}
+}
+@media(max-width:600px){
+.hero{padding:60px 0}
+h1{font-size:40px}
+section{padding:60px 0}
+.features,.pricing,.steps{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr 1fr}
+.stat:last-child{grid-column:span 2}
+.cta{display:block;padding:25px}
+.cta button{margin-top:15px}
+.content{padding:16px}
+.topbar{padding:0 15px}
+.preview{transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PUBLIC WEBSITE -->
+<div id="public">
+
+<header>
+<div class="container nav">
+<a href="#" class="logo">
+<span class="logo-icon">R</span>
+<span>RED ARROW<small>AI BUSINESS ASSISTANT</small></span>
+</a>
+
+<nav class="navlinks">
+<a href="#features">Features</a>
+<a href="#how">How it works</a>
+<a href="#pricing">Pricing</a>
+</nav>
+
+<div class="navright">
+<button class="lang" onclick="toggleLang()">العربية</button>
+<button class="btn outline" onclick="showAuth('login')">Sign in</button>
+<button class="btn primary" onclick="showAuth('register')">Get started</button>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<span class="tag">✦ SMARTER BUSINESS STARTS HERE</span>
+
+<h1>Move your business forward with <span class="gradient">one intelligent assistant.</span></h1>
+
+<p>
+Create professional emails, prepare business proposals,
+generate marketing ideas and organize your daily work
+with one intelligent business workspace.
+</p>
+
+<div class="hero-buttons">
+<button class="btn primary" onclick="showAuth('register')">Explore the workspace →</button>
+<a href="#features" class="btn outline">Explore features</a>
+</div>
+
+<div class="hero-note">
+Demo preview · No paid AI API required
+</div>
+</div>
+
+<div class="preview">
+<div class="preview-top">
+<div class="logo" style="color:#17243a">
+<span class="logo-icon">R</span>
+<span>YOUR WORKSPACE<small style="color:#8091a8">BUSINESS ASSISTANT</small></span>
+</div>
+<span class="status">● DEMO MODE</span>
+</div>
+
+<h3>What would you like to create?</h3>
+
+<div class="preview-grid">
+<div class="preview-item"><div class="preview-icon">✉</div><b>Email Writer</b><small>Professional messages</small></div>
+<div class="preview-item"><div class="preview-icon">▤</div><b>Proposal Maker</b><small>Business proposals</small></div>
+<div class="preview-item"><div class="preview-icon">✦</div><b>Marketing Studio</b><small>Campaign content</small></div>
+<div class="preview-item"><div class="preview-icon">文</div><b>Translator</b><small>Business translation</small></div>
+</div>
+
+<div class="preview-bottom">
+✦ <b>One workspace. More productive days.</b><br>
+Organize your business ideas and prepare professional drafts.
+</div>
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="container">
+<div class="section-title">
+<div class="kicker">BUSINESS PRODUCTIVITY</div>
+<h2>Everything your business needs to create</h2>
+<p>Practical business tools designed to simplify everyday work and communication.</p>
+</div>
+
+<div class="features">
+<div class="feature"><div class="feature-icon">✉</div><h3>Email Writer</h3><p>Prepare professional emails, customer responses and follow-up messages.</p></div>
+<div class="feature"><div class="feature-icon">▤</div><h3>Proposal Generator</h3><p>Organize projects, scope, deliverables and commercial proposals.</p></div>
+<div class="feature"><div class="feature-icon">✦</div><h3>Marketing Assistant</h3><p>Create advertisements, promotional content and social media captions.</p></div>
+<div class="feature"><div class="feature-icon">文</div><h3>Business Translator</h3><p>Prepare multilingual business communication and translations.</p></div>
+<div class="feature"><div class="feature-icon">▣</div><h3>Quotation Maker</h3><p>Prepare professional quotation drafts and pricing summaries.</p></div>
+<div class="feature"><div class="feature-icon">◎</div><h3>Sales Assistant</h3><p>Plan customer responses and organize follow-up communication.</p></div>
+</div>
+</div>
+</section>
+
+<section id="how" class="soft">
+<div class="container">
+<div class="section-title">
+<div class="kicker">SIMPLE WORKFLOW</div>
+<h2>Start in three simple steps</h2>
+<p>No complicated setup. Open your workspace and explore.</p>
+</div>
+<div class="steps">
+<div class="step"><div class="step-number">01</div><h3>Create your account</h3><p>Open your personal business workspace.</p></div>
+<div class="step"><div class="step-number">02</div><h3>Select your tool</h3><p>Choose the business task you want to prepare.</p></div>
+<div class="step"><div class="step-number">03</div><h3>Create your draft</h3><p>Enter information and review your sample output.</p></div>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="container">
+<div class="section-title">
+<div class="kicker">SIMPLE PRICING</div>
+<h2>Choose your business plan</h2>
+<p>Proposed launch prices. Subscription payments are not active in this prototype.</p>
+</div>
+
+<div class="pricing">
+<div class="price-card">
+<b>FREE</b>
+<div class="price">SAR 0 <span>/ month</span></div>
+<p>Explore the workspace.</p>
+<ul><li>Demo tools</li><li>Basic templates</li><li>Manual editing</li><li>No AI generation yet</li></ul>
+<button class="btn secondary" onclick="showAuth('register')">Start free</button>
+</div>
+
+<div class="price-card popular">
+<span class="popular-tag">POPULAR</span>
+<b>PROFESSIONAL</b>
+<div class="price">SAR 99 <span>/ month</span></div>
+<p>For individuals and growing businesses.</p>
+<ul><li>AI tools planned</li><li>Professional templates</li><li>Higher usage limits</li><li>Export features planned</li></ul>
+<button class="btn primary" onclick="toast('Subscriptions will be activated in a future release.')">Coming soon</button>
+</div>
+
+<div class="price-card">
+<b>BUSINESS</b>
+<div class="price">SAR 199 <span>/ month</span></div>
+<p>For teams and organizations.</p>
+<ul><li>Team workspace planned</li><li>Higher usage limits</li><li>Shared templates planned</li><li>Priority support planned</li></ul>
+<button class="btn secondary" onclick="toast('Business subscriptions are not active yet.')">Coming soon</button>
+</div>
+</div>
+<p style="font-size:10px;color:#8793a5;text-align:center;margin-top:18px">Prices are illustrative only. No payment is collected in this demo.</p>
+</div>
+</section>
+
+<section class="soft">
+<div class="container">
+<div class="cta">
+<div><h2>Make room for better business.</h2><p>Discover your new business productivity workspace.</p></div>
+<button class="btn primary" onclick="showAuth('register')">Open workspace →</button>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container footer-row">
+<div><b style="color:white">RED ARROW AI</b> · By Red Arrow Business Growth</div>
+<div>Contact: admin@redarrow.it.com</div>
+<div>© <span id="year"></span> Red Arrow</div>
+</div>
+</footer>
+</div>
+
+<!-- LOGIN / REGISTER -->
+<div id="auth" class="hidden">
+<div class="auth-screen">
+<div class="auth-card">
+<div class="logo" style="color:#17243a;margin-bottom:25px">
+<span class="logo-icon">R</span>
+<span>RED ARROW<small style="color:#8293aa">AI BUSINESS ASSISTANT</small></span>
+</div>
+
+<h2 id="authTitle">Create your workspace</h2>
+<p style="font-size:12px;color:#75849a" id="authDesc">Enter your details to open the demo.</p>
+
+<form onsubmit="event.preventDefault();login()">
+<div id="nameBox">
+<label>Full name</label>
+<input class="field" id="name" placeholder="Your name" required>
+</div>
+
+<label>Email address</label>
+<input class="field" type="email" id="email" placeholder="name@company.com" required>
+
+<label>Password</label>
+<input class="field" type="password" id="password" placeholder="Demo password" minlength="4" required>
+
+<button class="btn primary" id="authButton">Create demo account</button>
+</form>
+
+<div class="auth-switch">
+<span id="switchText">Already have an account?</span>
+<button onclick="switchAuth()" id="switchButton">Sign in</button>
+</div>
+
+<button class="btn secondary" style="width:100%;margin-top:15px" onclick="home()">← Back to website</button>
+
+<p style="font-size:9px;color:#8995a5;line-height:1.6;margin-top:20px">
+Demonstration only. No account information is securely stored or transmitted. Do not use a real password.
+</p>
+</div>
+</div>
+</div>
+
+<!-- APPLICATION DASHBOARD -->
+<div id="app" class="hidden">
+<div class="dashboard">
+
+<aside class="sidebar" id="sidebar">
+<div class="logo">
+<span class="logo-icon">R</span>
+<span>RED ARROW<small>AI WORKSPACE</small></span>
+</div>
+
+<div class="side-title">WORKSPACE</div>
+<button class="side-link active" onclick="navigate('dashboard',this)">⌂ Overview</button>
+<button class="side-link" onclick="navigate('email',this)">✉ Email Writer</button>
+<button class="side-link" onclick="navigate('proposal',this)">▤ Proposal Generator</button>
+<button class="side-link" onclick="navigate('marketing',this)">✦ Marketing Assistant</button>
+<button class="side-link" onclick="navigate('translator',this)">文 Translator</button>
+<button class="side-link" onclick="navigate('quotation',this)">▣ Quotation Maker</button>
+
+<div class="side-title">ACCOUNT</div>
+<button class="side-link" onclick="navigate('plans',this)">◇ Plans & Usage</button>
+
+<div class="side-bottom">
+<button class="side-link" onclick="home()">↗ Visit Website</button>
+<button class="side-link" onclick="home()">⇥ Sign Out</button>
+</div>
+</aside>
+
+<main class="main">
+<div class="topbar">
+<button class="btn secondary mobile-menu" onclick="document.getElementById('sidebar').style.display='flex'">☰</button>
+<span>RED ARROW AI WORKSPACE</span>
+<div style="display:flex;align-items:center;gap:12px">
+<span id="userName">Demo User</span>
+<span class="avatar" id="avatar">DU</span>
+</div>
+</div>
+
+<div class="content" id="content"></div>
+</main>
+
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let currentUser="Demo User";
+let authMode="register";
+
+const tools={
+email:{
+title:"Email Writer",
+description:"Prepare a professional business email.",
+fields:[
+["Purpose","What is the email about?"],
+["Recipient","Customer, supplier or partner"],
+["Key information","Add the important details..."]
+],
+output:"SUBJECT: Follow-up Regarding Your Enquiry\n\nDear [Recipient],\n\nThank you for your message. We appreciate your interest and would be pleased to assist you.\n\nWe will review the details and get back to you with the relevant information.\n\nKind regards,\n[Your Name]"
+},
+proposal:{
+title:"Proposal Generator",
+description:"Organize your project into a professional proposal.",
+fields:[
+["Project or service","Describe the project"],
+["Client name","Enter customer name"],
+["Scope and requirements","Describe deliverables and expectations..."]
+],
+output:"BUSINESS PROPOSAL\n\n1. INTRODUCTION\nOverview of the proposed services.\n\n2. SCOPE OF WORK\n[Insert project scope]\n\n3. DELIVERABLES\n[List project deliverables]\n\n4. PROJECT TIMELINE\n[Insert milestones]\n\n5. COMMERCIAL TERMS\n[Insert pricing and payment conditions]\n\n6. NEXT STEPS\nReview and confirm the proposal."
+},
+marketing:{
+title:"Marketing Assistant",
+description:"Prepare a marketing campaign draft.",
+fields:[
+["Product or service","What are you promoting?"],
+["Target audience","Who is your target customer?"],
+["Campaign details","Describe your offer and benefits..."]
+],
+output:"MARKETING CAMPAIGN\n\nDiscover a smarter way to work with [Product / Service].\n\nDesigned to help businesses improve productivity and simplify everyday operations.\n\nContact us today to learn more.\n\n#Business #Innovation #Growth"
+},
+translator:{
+title:"Business Translator",
+description:"Prepare a multilingual translation workflow.",
+fields:[
+["Target language","Enter target language"],
+["Original text","Paste your text here..."]
+],
+output:"TRANSLATION DEMO\n\nYour text has been received. Once the AI translation service is connected, this tool will prepare the translated content in your selected language."
+},
+quotation:{
+title:"Quotation Maker",
+description:"Prepare a professional quotation draft.",
+fields:[
+["Customer name","Customer or company"],
+["Products and services","List items and quantities..."],
+["Currency and terms","Example: SAR, payment and delivery terms"]
+],
+output:"QUOTATION\n\nCustomer: [Customer Name]\n\nDescription | Quantity | Unit Price | Total\n[Insert line items]\n\nSubtotal: [Amount]\nVAT: [If applicable]\nGrand Total: [Amount]\n\nTerms and Conditions:\n[Payment and delivery terms]\n\nThank you for your enquiry."
+}
+};
+
+function home(){
+document.getElementById("public").classList.remove("hidden");
+document.getElementById("auth").classList.add("hidden");
+document.getElementById("app").classList.add("hidden");
+window.scrollTo(0,0);
+}
+
+function showAuth(mode){
+authMode=mode;
+document.getElementById("public").classList.add("hidden");
+document.getElementById("app").classList.add("hidden");
+document.getElementById("auth").classList.remove("hidden");
+renderAuth();
+}
+
+function renderAuth(){
+let reg=authMode==="register";
+document.getElementById("authTitle").textContent=reg?"Create your workspace":"Welcome back";
+document.getElementById("authDesc").textContent=reg?"Enter your details to open the demo.":"Enter demo details to continue.";
+document.getElementById("nameBox").classList.toggle("hidden",!reg);
+document.getElementById("name").required=reg;
+document.getElementById("authButton").textContent=reg?"Create demo account":"Open demo workspace";
+document.getElementById("switchText").textContent=reg?"Already have an account?":"New to Red Arrow AI?";
+document.getElementById("switchButton").textContent=reg?"Sign in":"Create account";
+}
+
+function switchAuth(){
+authMode=authMode==="register"?"login":"register";
+renderAuth();
+}
+
+function login(){
+let name=document.getElementById("name").value.trim();
+let email=document.getElementById("email").value.trim();
+currentUser=authMode==="register"?name:(email.split("@")[0]||"Demo User");
+document.getElementById("userName").textContent=currentUser;
+document.getElementById("avatar").textContent=currentUser.split(" ").map(x=>x[0]).join("").substring(0,2).toUpperCase();
+document.getElementById("auth").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+navigate("dashboard");
+notify("Welcome to your demo workspace.");
+}
+
+function navigate(page,button){
+document.querySelectorAll(".side-link").forEach(x=>x.classList.remove("active"));
+if(button)button.classList.add("active");
+
+if(page==="dashboard")dashboard();
+else if(page==="plans")plans();
+else if(tools[page])renderTool(page);
+}
+
+function dashboard(){
+document.getElementById("content").innerHTML=`
+<div class="welcome">
+<div><h1>Welcome back, ${safe(currentUser)}.</h1><p>Your business workspace is ready.</p></div>
+<span class="demo">● DEMO MODE · AI NOT CONNECTED</span>
+</div>
+
+<div class="stats">
+<div class="stat"><small>YOUR PLAN</small><strong>Free Demo</strong></div>
+<div class="stat"><small>AI REQUESTS</small><strong>—</strong></div>
+<div class="stat"><small>WORKSPACE</small><strong>Active</strong></div>
+</div>
+
+<div class="dash-grid">
+<section class="panel">
+<h3>Your Business Tools</h3>
+<div class="tool-grid">
+${card("✉","Email Writer","Create email drafts","email")}
+${card("▤","Proposal Generator","Prepare proposals","proposal")}
+${card("✦","Marketing Assistant","Create marketing drafts","marketing")}
+${card("文","Translator","Translation workflow","translator")}
+${card("▣","Quotation Maker","Prepare quotations","quotation")}
+${card("◇","Plans & Usage","Explore subscriptions","plans")}
+</div>
+</section>
+
+<section class="panel">
+<h3>Getting Started</h3>
+<div class="activity"><b>01 · Explore your tools</b><small>Choose a business tool to begin.</small></div>
+<div class="activity"><b>02 · Enter your information</b><small>Provide details for your draft.</small></div>
+<div class="activity"><b>03 · AI connection coming later</b><small>Real AI functionality will be added securely.</small></div>
+<div class="notice" style="margin-top:15px">This is a frontend demonstration. No data is sent to a server.</div>
+</section>
+</div>`;
+}
+
+function card(icon,title,desc,page){
+return `<button class="tool-card" onclick="navigate('${page}')">
+<span class="feature-icon">${icon}</span>
+<b>${title}</b><small>${desc}</small>
+</button>`;
+}
+
+function renderTool(key){
+let tool=tools[key];
+let fields=tool.fields.map((f,i)=>`
+<label>${f[0]}</label>
+<textarea class="field tool-input" placeholder="${f[1]}" rows="${i===tool.fields.length-1?4:2}"></textarea>
+`).join("");
+
+document.getElementById("content").innerHTML=`
+<div class="welcome">
+<div><h1>${tool.title}</h1><p>${tool.description}</p></div>
+<span class="demo">DEMO MODE</span>
+</div>
+<div class="workspace">
+<div class="panel">
+<div class="notice"><b>Demonstration mode:</b> This tool generates sample templates only. Genuine AI generation will be connected later.</div>
+${fields}
+<button class="btn primary" onclick="generate('${key}')">✦ Generate Sample Preview</button>
+<button class="btn secondary" onclick="clearForm()">Clear</button>
+<div class="output" id="output">Your preview will appear here.</div>
+<button class="btn secondary" style="margin-top:12px" onclick="copyPreview()">Copy Preview</button>
+</div>
+</div>`;
+}
+
+function generate(key){
+let inputs=[...document.querySelectorAll(".tool-input")].map(x=>x.value.trim());
+if(inputs.every(x=>!x)){notify("Please enter some information first.");return;}
+document.getElementById("output").textContent=
+tools[key].output+"\n\n--- YOUR INPUT SUMMARY ---\n"+
+tools[key].fields.map((f,i)=>f[0]+": "+(inputs[i]||"Not provided")).join("\n");
+notify("Sample preview created. This is not AI-generated content.");
+}
+
+function clearForm(){
+document.querySelectorAll(".tool-input").forEach(x=>x.value="");
+document.getElementById("output").textContent="Your preview will appear here.";
+}
+
+function copyPreview(){
+let text=document.getElementById("output").textContent;
+if(navigator.clipboard){
+navigator.clipboard.writeText(text).then(()=>notify("Preview copied."));
+}else notify("Please select and copy the preview manually.");
+}
+
+function plans(){
+document.getElementById("content").innerHTML=`
+<div class="welcome"><div><h1>Plans & Usage</h1><p>Explore the proposed subscription plans.</p></div><span class="demo">PAYMENTS DISABLED</span></div>
+<div class="notice">These prices are proposals only. Payment processing and subscriptions are not enabled.</div>
+<div class="pricing">
+<div class="price-card"><b>FREE</b><div class="price">SAR 0</div><ul><li>Demo workspace</li><li>Basic templates</li><li>Manual editing</li></ul><button class="btn secondary">Current Demo</button></div>
+<div class="price-card popular"><span class="popular-tag">POPULAR</span><b>PROFESSIONAL</b><div class="price">SAR 99</div><ul><li>AI tools planned</li><li>Higher usage limits</li><li>Export features planned</li></ul><button class="btn primary" onclick="notify('Payments are not active yet.')">Coming Soon</button></div>
+<div class="price-card"><b>BUSINESS</b><div class="price">SAR 199</div><ul><li>Team workspace planned</li><li>Higher usage allowance</li><li>Shared templates planned</li></ul><button class="btn secondary" onclick="notify('Payments are not active yet.')">Coming Soon</button></div>
+</div>`;
+}
+
+function safe(text){
+return String(text).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+let timer;
+function notify(message){
+let el=document.getElementById("toast");
+el.textContent=message;
+el.style.display="block";
+clearTimeout(timer);
+timer=setTimeout(()=>el.style.display="none",3000);
+}
+
+function toggleLang(){
+notify("Arabic language interface will be expanded in the next development stage.");
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
