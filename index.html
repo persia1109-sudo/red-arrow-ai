@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -139,28 +139,8 @@ label{font-size:12px;font-weight:bold}
 
 [dir="rtl"]{text-align:right}
 [dir="rtl"] .side-link{text-align:right}
-@media(max-width:850px){
-.hero-grid{grid-template-columns:1fr}
-.features{grid-template-columns:repeat(2,1fr)}
-.navlinks{display:none}
-.dash-grid{grid-template-columns:1fr}
-.dashboard{grid-template-columns:1fr}
-.sidebar{display:none}
-.mobile-menu{display:inline-block}
-}
-@media(max-width:600px){
-.hero{padding:60px 0}
-h1{font-size:40px}
-section{padding:60px 0}
-.features,.pricing,.steps{grid-template-columns:1fr}
-.stats{grid-template-columns:1fr 1fr}
-.stat:last-child{grid-column:span 2}
-.cta{display:block;padding:25px}
-.cta button{margin-top:15px}
-.content{padding:16px}
-.topbar{padding:0 15px}
-.preview{transform:none}
-}
+
+
 </style>
 </head>
 
@@ -637,10 +617,6 @@ clearTimeout(timer);
 timer=setTimeout(()=>el.style.display="none",3000);
 }
 
-function toggleLang(){
-notify("Arabic language interface will be expanded in the next development stage.");
-}
-
 document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 
@@ -651,7 +627,7 @@ html[dir="rtl"] .price-card li:before{margin-right:0;margin-left:10px} html[dir=
 html[dir="rtl"] .side-link,html[dir="rtl"] .tool-card{text-align:right} html[dir="rtl"] .toast{right:auto;left:20px}
 html[dir="rtl"] input,html[dir="rtl"] textarea{direction:rtl;text-align:right}
 html[dir="rtl"] .auth-card,html[dir="rtl"] .workspace{text-align:right}
-@media(max-width:850px){html[dir="rtl"] .dashboard{direction:rtl}}
+
 </style>
 <script id="redArrowBilingualEngine">
 (function(){
@@ -667,85 +643,98 @@ const ar={
 'Prepare a professional business email.':'جهّز رسالة بريد إلكتروني تجارية احترافية.','Purpose':'الغرض','What is the email about?':'ما موضوع البريد؟','Recipient':'المستلم','Customer, supplier or partner':'عميل أو مورد أو شريك','Key information':'المعلومات الرئيسية','Add the important details...':'أضف التفاصيل المهمة...','Organize your project into a professional proposal.':'نظّم مشروعك في عرض احترافي.','Project or service':'المشروع أو الخدمة','Describe the project':'صف المشروع','Client name':'اسم العميل','Enter customer name':'أدخل اسم العميل','Scope and requirements':'النطاق والمتطلبات','Describe deliverables and expectations...':'صف المخرجات والتوقعات...','Prepare a marketing campaign draft.':'جهّز مسودة حملة تسويقية.','Product or service':'المنتج أو الخدمة','What are you promoting?':'ما الذي تروّج له؟','Target audience':'الجمهور المستهدف','Who is your target customer?':'من هو عميلك المستهدف؟','Campaign details':'تفاصيل الحملة','Describe your offer and benefits...':'صف عرضك ومميزاته...','Prepare a multilingual translation workflow.':'جهّز عملية ترجمة متعددة اللغات.','Target language':'اللغة المستهدفة','Enter target language':'أدخل اللغة المستهدفة','Original text':'النص الأصلي','Paste your text here...':'الصق النص هنا...','Prepare a professional quotation draft.':'جهّز مسودة عرض سعر احترافي.','Customer name':'اسم العميل','Customer or company':'العميل أو الشركة','Products and services':'المنتجات والخدمات','List items and quantities...':'اذكر البنود والكميات...','Currency and terms':'العملة والشروط','Example: SAR, payment and delivery terms':'مثال: ريال سعودي، شروط الدفع والتسليم',
 'Demonstration mode:':'الوضع التجريبي:','This tool generates sample templates only. Genuine AI generation will be connected later.':'تنشئ هذه الأداة قوالب نموذجية فقط. سيتم ربط إنشاء المحتوى بالذكاء الاصطناعي لاحقاً.','✦ Generate Sample Preview':'✦ إنشاء معاينة نموذجية','Clear':'مسح','Your preview will appear here.':'ستظهر المعاينة هنا.','Copy Preview':'نسخ المعاينة','Please enter some information first.':'يرجى إدخال بعض المعلومات أولاً.','Not provided':'لم يتم التوفير','Sample preview created. This is not AI-generated content.':'تم إنشاء معاينة نموذجية. هذا المحتوى ليس منشأً بالذكاء الاصطناعي.','Preview copied.':'تم نسخ المعاينة.','Please select and copy the preview manually.':'يرجى تحديد المعاينة ونسخها يدوياً.','Plans & Usage':'الخطط والاستخدام','Explore the proposed subscription plans.':'استكشف خطط الاشتراك المقترحة.','PAYMENTS DISABLED':'المدفوعات غير مفعّلة','These prices are proposals only. Payment processing and subscriptions are not enabled.':'هذه الأسعار مقترحة فقط. معالجة المدفوعات والاشتراكات غير مفعّلة.','Current Demo':'النسخة التجريبية الحالية','Payments are not active yet.':'المدفوعات غير مفعّلة حالياً.','Subscriptions will be activated in a future release.':'سيتم تفعيل الاشتراكات في إصدار مستقبلي.','Business subscriptions are not active yet.':'اشتراكات الأعمال غير مفعّلة حالياً.','Welcome to your demo workspace.':'مرحباً بك في مساحة العمل التجريبية.','Arabic language interface will be expanded in the next development stage.':'سيتم توسيع الواجهة العربية في المرحلة التطويرية القادمة.'
 };
+
+ar['AI NOT CONNECTED']='الذكاء الاصطناعي غير متصل';
+ar['AI requests']='طلبات الذكاء الاصطناعي';
+ar['Your Business Tools']='أدوات أعمالك';
+ar['Business Assistant']='مساعد الأعمال';
+ar['Generate Sample Preview']='إنشاء معاينة نموذجية';
+ar['Copy Preview']='نسخ المعاينة';
+ar['Quotation Maker']='منشئ عروض الأسعار';
+ar['Email Writer']='كاتب البريد الإلكتروني';
+ar['Proposal Generator']='منشئ العروض';
+ar['Marketing Assistant']='مساعد التسويق';
+ar['Business Translator']='مترجم الأعمال';
+ar['Plans & Usage']='الخطط والاستخدام';
+ar['Please enter some information first.']='يرجى إدخال بعض المعلومات أولاً.';
+ar['No AI generation yet']='إنشاء الذكاء الاصطناعي غير متاح حالياً';
+
 const originals=new WeakMap();
-function translateString(s){let out=s;const keys=Object.keys(ar).sort((a,b)=>b.length-a.length);for(const k of keys){if(out.includes(k))out=out.split(k).join(ar[k]);}return out;}
-function walk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!originals.has(n))originals.set(n,n.nodeValue);const raw=originals.get(n);n.nodeValue=window.raArabic?translateString(raw):raw;}
-root.querySelectorAll('*').forEach(el=>{['placeholder','title','aria-label','value'].forEach(a=>{if(!el.hasAttribute(a))return;const key=el.tagName+'|'+a;if(!el.__raOriginal)el.__raOriginal={};if(!(a in el.__raOriginal))el.__raOriginal[a]=el.getAttribute(a);const raw=el.__raOriginal[a];el.setAttribute(a,window.raArabic?translateString(raw):raw);});});}
-window.applyRedArrowLanguage=function(){document.documentElement.lang=window.raArabic?'ar':'en';document.documentElement.dir=window.raArabic?'rtl':'ltr';walk(document.body);const b=document.querySelector('.lang');if(b)b.textContent=window.raArabic?'English':'العربية';};
-const wrap=(name)=>{const old=window[name];if(typeof old==='function')window[name]=function(...args){const result=old.apply(this,args);window.applyRedArrowLanguage();return result;};};
-['home','showAuth','renderAuth','switchAuth','login','navigate','dashboard','renderTool','plans','generate','clearForm'].forEach(wrap);
-window.toggleLang=function(){window.raArabic=!window.raArabic;window.applyRedArrowLanguage();};
-const observer=new MutationObserver(()=>{if(window.raArabic)window.applyRedArrowLanguage();});
-window.addEventListener('DOMContentLoaded',()=>{window.applyRedArrowLanguage();observer.observe(document.body,{childList:true,subtree:true});});
+function translateString(value){
+  let result=String(value);
+  const keys=Object.keys(ar).sort((a,b)=>b.length-a.length);
+  for(const key of keys){
+    if(result.indexOf(key)!==-1) result=result.split(key).join(ar[key]);
+  }
+  return result;
+}
+function translateTree(root){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;
+  while((node=walker.nextNode())){
+    if(!originals.has(node)) originals.set(node,node.nodeValue);
+    const english=originals.get(node);
+    node.nodeValue=window.raArabic?translateString(english):english;
+  }
+  root.querySelectorAll('*').forEach(function(el){
+    ['placeholder','title','aria-label'].forEach(function(attr){
+      if(!el.hasAttribute(attr)) return;
+      if(!el.__raEnglishAttrs) el.__raEnglishAttrs={};
+      if(!(attr in el.__raEnglishAttrs)) el.__raEnglishAttrs[attr]=el.getAttribute(attr);
+      const english=el.__raEnglishAttrs[attr];
+      el.setAttribute(attr,window.raArabic?translateString(english):english);
+    });
+  });
+}
+window.applyRedArrowLanguage=function(){
+  document.documentElement.lang=window.raArabic?'ar':'en';
+  document.documentElement.dir=window.raArabic?'rtl':'ltr';
+  translateTree(document.body);
+  const button=document.querySelector('.lang');
+  if(button) button.textContent=window.raArabic?'English':'العربية';
+};
+window.toggleLang=function(){
+  window.raArabic=!window.raArabic;
+  window.applyRedArrowLanguage();
+};
+const functionNames=['home','showAuth','renderAuth','switchAuth','login','navigate','dashboard','renderTool','plans','generate','clearForm'];
+functionNames.forEach(function(name){
+  const original=window[name];
+  if(typeof original==='function'){
+    window[name]=function(){
+      const result=original.apply(this,arguments);
+      window.applyRedArrowLanguage();
+      return result;
+    };
+  }
+});
+const observer=new MutationObserver(function(records){
+  if(window.raArabic && records.some(r=>r.type==='childList')) window.applyRedArrowLanguage();
+});
+function initLanguage(){
+  window.applyRedArrowLanguage();
+  observer.observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initLanguage,{once:true});
+else initLanguage();
 })();
 </script>
 
 
-<style id="redArrowResponsiveFix">
-/* Responsive layout hardening for phones, tablets and narrow desktop windows */
-html,body{width:100%;max-width:100%;overflow-x:hidden}
-img,video,iframe,svg{max-width:100%}
-.container{width:min(1150px, calc(100% - 36px))}
-.hero-grid,.features,.pricing,.steps,.dash-grid{min-width:0}
-.hero-grid>* ,.features>* ,.pricing>* ,.steps>* ,.dash-grid>*{min-width:0}
-button,a,input,textarea,select{max-width:100%}
-.field,.workspace textarea{width:100%;min-width:0}
-.preview{min-width:0}
-.output{overflow-wrap:anywhere;word-break:break-word}
-.topbar{gap:10px;min-width:0}
-.topbar>span{min-width:0;overflow-wrap:anywhere}
-.welcome{min-width:0;flex-wrap:wrap}
-.welcome>div{min-width:0}
-@media(max-width:850px){
-  .dashboard{display:block;min-height:100vh}
-  .main{width:100%;min-width:0}
-  .sidebar{display:none;position:fixed;inset:0 auto 0 0;width:min(285px,82vw);height:100dvh;overflow-y:auto;z-index:1000;box-shadow:12px 0 35px #0004}
-  .sidebar.mobile-open{display:flex}
-  html[dir="rtl"] .sidebar{inset:0 0 0 auto;box-shadow:-12px 0 35px #0004}
-  .content{width:100%;max-width:100%;}
-  .hero-grid{gap:28px}
-  .nav{gap:10px}
-  .navright{gap:6px}
-}
-@media(max-width:600px){
-  .container{width:calc(100% - 30px)}
-  header{height:auto;min-height:68px;padding:10px 0}
-  .logo{gap:8px;font-size:12px}
-  .logo-icon{width:34px;height:34px;flex:0 0 34px}
-  .nav{flex-wrap:wrap}
-  .navright{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
-  .lang{padding:8px 9px;font-size:11px}
-  .navright .btn{padding:9px 10px;font-size:11px}
-  .hero{padding:48px 0}
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:25px}
-  .hero h1{font-size:clamp(32px,9vw,42px);letter-spacing:-1px;overflow-wrap:anywhere}
-  .hero p{font-size:14px}
-  .preview{padding:17px;border-radius:15px}
-  .preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  section{padding:48px 0}
-  h2{font-size:clamp(26px,7vw,34px)}
-  .features,.pricing,.steps{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat:last-child{grid-column:1/-1}
-  .dash-grid{grid-template-columns:minmax(0,1fr)}
-  .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .content{padding:14px}
-  .topbar{height:auto;min-height:62px;padding:10px 12px;flex-wrap:wrap}
-  .topbar>span{font-size:10px;flex:1}
-  .welcome h1{font-size:24px;line-height:1.25}
-  .workspace .panel{padding:15px}
-  .field{padding:11px}
-  .cta{padding:22px}
-  .footer-row{flex-direction:column;gap:10px}
-  .toast{left:12px;right:12px;bottom:12px;text-align:center}
-  html[dir="rtl"] .navright{margin-left:0;margin-right:auto}
-}
-@media(max-width:360px){
-  .tool-grid,.preview-grid{grid-template-columns:minmax(0,1fr)}
-  .navright .btn{padding:8px;font-size:10px}
-  .stats{grid-template-columns:minmax(0,1fr)}
-  .stat:last-child{grid-column:auto}
-}
+<style id="redArrowDesktopRtl">
+/* Single desktop HTML layout; Arabic switches direction without creating a separate mobile page. */
+.mobile-menu{display:none!important}
+html[dir="rtl"] body{direction:rtl}
+html[dir="rtl"] .nav,html[dir="rtl"] .navright,html[dir="rtl"] .preview-top,html[dir="rtl"] .topbar,html[dir="rtl"] .welcome,html[dir="rtl"] .cta,html[dir="rtl"] .footer-row{direction:rtl}
+html[dir="rtl"] .hero-grid{direction:rtl}
+html[dir="rtl"] .hero-buttons{flex-direction:row-reverse;justify-content:flex-start}
+html[dir="rtl"] .price-card li:before{margin-right:0;margin-left:10px}
+html[dir="rtl"] .popular-tag{right:auto;left:15px}
+html[dir="rtl"] .side-link,html[dir="rtl"] .tool-card{text-align:right}
+html[dir="rtl"] .toast{right:auto;left:20px}
+html[dir="rtl"] input,html[dir="rtl"] textarea{direction:rtl;text-align:right}
+html[dir="rtl"] .auth-card,html[dir="rtl"] .workspace{text-align:right}
+html[dir="rtl"] .sidebar{direction:rtl}
 </style>
 
 </body>
